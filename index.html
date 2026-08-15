@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SnapCute Booth 🎀</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- =========================================
+         WELCOME MODAL
+    ========================================== -->
+
+    <div id="welcomeModal" class="modal-overlay">
+
+        <div class="welcome-card">
+
+            <div class="sparkle sparkle-1">✦</div>
+            <div class="sparkle sparkle-2">♡</div>
+            <div class="sparkle sparkle-3">✧</div>
+
+            <div class="welcome-title">
+                SnapCute Booth
+            </div>
+
+            <p class="welcome-subtitle">
+                turn your moments into tiny retro memories 🎀
+            </p>
+
+            <!-- Sample Polaroid -->
+            <div class="sample-polaroid">
+
+                <div class="sample-photo">
+                    <div class="sample-face">૮ ˶ᵔ ᵕ ᵔ˶ ა</div>
+                    <div class="sample-sparkles">✦ ✧ ✦</div>
+                </div>
+
+                <div class="sample-caption">
+                    cute little memories ♡
+                </div>
+
+            </div>
+
+            <button id="startButton" class="start-button">
+                Start Snapping! 📸
+            </button>
+
+            <p class="permission-text">
+                camera permission will be requested after clicking
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+         FLASH EFFECT
+    ========================================== -->
+
+    <div id="flash"></div>
+
+
+    <!-- =========================================
+         MAIN APP
+    ========================================== -->
+
+    <main id="app" class="hidden">
+
+        <!-- Header -->
+
+        <header class="app-header">
+
+            <div>
+                <h1>SnapCute <span>♡</span></h1>
+                <p>retro photo booth</p>
+            </div>
+
+            <div class="header-decoration">
+                ✦ 🎀 ✦
+            </div>
+
+        </header>
+
+
+        <!-- =====================================
+             CAMERA AREA
+        ====================================== -->
+
+        <section class="camera-section">
+
+            <div class="camera-wrapper">
+
+                <!-- Polaroid -->
+
+                <div id="polaroid" class="polaroid-frame frame-white">
+
+                    <div class="photo-area">
+
+                        <video
+                            id="video"
+                            autoplay
+                            playsinline
+                            muted>
+                        </video>
+
+                        <canvas id="photoCanvas"></canvas>
+
+                        <!-- Sticker layer -->
+
+                        <div id="stickerLayer"></div>
+
+                        <!-- Timestamp -->
+
+                        <div id="timestampPreview" class="timestamp hidden">
+                            08.14.26
+                        </div>
+
+                    </div>
+
+                    <!-- Caption -->
+
+                    <div class="caption-area">
+
+                        <input
+                            id="captionInput"
+                            type="text"
+                            maxlength="35"
+                            placeholder="write something cute ♡"
+                        >
+
+                    </div>
+
+                </div>
+
+                <!-- Countdown -->
+
+                <div id="countdown" class="countdown hidden">
+                    3
+                </div>
+
+            </div>
+
+
+            <!-- Camera controls -->
+
+            <div class="camera-controls">
+
+                <button id="cameraSwitch" class="round-button">
+                    🔄
+                </button>
+
+                <button id="captureButton" class="capture-button">
+                    <span>📸</span>
+                </button>
+
+                <button id="timerButton" class="round-button">
+                    ⏱️
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             CONTROLS
+        ====================================== -->
+
+        <section class="controls-panel">
+
+            <!-- Tabs -->
+
+            <div class="control-tabs">
+
+                <button class="tab-button active" data-tab="filters">
+                    ✨ Filters
+                </button>
+
+                <button class="tab-button" data-tab="frames">
+                    🖼️ Frames
+                </button>
+
+                <button class="tab-button" data-tab="stickers">
+                    🎀 Stickers
+                </button>
+
+                <button class="tab-button" data-tab="text">
+                    💌 Text
+                </button>
+
+            </div>
+
+
+            <!-- =================================
+                 FILTERS
+            ================================== -->
+
+            <div id="filters" class="tab-content active">
+
+                <button class="option-button filter-option active" data-filter="none">
+                    <span>🌸</span>
+                    Classic
+                </button>
+
+                <button class="option-button filter-option" data-filter="vintage">
+                    <span>📻</span>
+                    Vintage
+                </button>
+
+                <button class="option-button filter-option" data-filter="bw">
+                    <span>🖤</span>
+                    B&W Film
+                </button>
+
+                <button class="option-button filter-option" data-filter="cyber">
+                    <span>💗</span>
+                    Cyber Pink
+                </button>
+
+            </div>
+
+
+            <!-- =================================
+                 FRAMES
+            ================================== -->
+
+            <div id="frames" class="tab-content">
+
+                <button class="option-button frame-option active" data-frame="white">
+                    🤍 White
+                </button>
+
+                <button class="option-button frame-option" data-frame="pink">
+                    🎀 Pink
+                </button>
+
+                <button class="option-button frame-option" data-frame="lavender">
+                    💜 Lavender
+                </button>
+
+                <button class="option-button frame-option" data-frame="checker">
+                    ♟️ Checker
+                </button>
+
+                <button class="option-button frame-option" data-frame="dots">
+                    ⚪ Dots
+                </button>
+
+            </div>
+
+
+            <!-- =================================
+                 STICKERS
+            ================================== -->
+
+            <div id="stickers" class="tab-content">
+
+                <button class="sticker-button" data-sticker="♡">
+                    ♡
+                </button>
+
+                <button class="sticker-button" data-sticker="💗">
+                    💗
+                </button>
+
+                <button class="sticker-button" data-sticker="✦">
+                    ✦
+                </button>
+
+                <button class="sticker-button" data-sticker="✨">
+                    ✨
+                </button>
+
+                <button class="sticker-button" data-sticker="🎀">
+                    🎀
+                </button>
+
+                <button class="sticker-button" data-sticker="★">
+                    ★
+                </button>
+
+            </div>
+
+
+            <!-- =================================
+                 TEXT
+            ================================== -->
+
+            <div id="text" class="tab-content">
+
+                <label class="control-label">
+                    Caption
+                </label>
+
+                <input
+                    id="captionControl"
+                    class="text-control"
+                    type="text"
+                    maxlength="35"
+                    placeholder="my cute memory ♡"
+                >
+
+                <label class="toggle-row">
+
+                    <span>
+                        90s Date Stamp
+                    </span>
+
+                    <input
+                        id="timestampToggle"
+                        type="checkbox"
+                    >
+
+                </label>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             RECENT PHOTOS
+        ====================================== -->
+
+        <section class="gallery-section">
+
+            <div class="section-title">
+                <span>Recent snaps</span>
+                <span>♡</span>
+            </div>
+
+            <div id="gallery" class="gallery">
+
+                <div class="empty-gallery">
+                    Your cute snaps will appear here ✨
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             EXPORT
+        ====================================== -->
+
+        <section class="export-section">
+
+            <button id="downloadButton" class="download-button">
+                💾 Download Polaroid
+            </button>
+
+            <button id="clearButton" class="secondary-button">
+                🗑️ Clear
+            </button>
+
+        </section>
+
+        <footer>
+            made with ♡ for your tiny memories
+        </footer>
+
+    </main>
+
+
+    <script src="app.js"></script>
+
+</body>
+</html>
