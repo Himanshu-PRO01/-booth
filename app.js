@@ -1289,6 +1289,8 @@ clearButton.addEventListener("click", () => {
 
     photos = [];
 
+    localStorage.removeItem("snapcute_photos");
+
     gallery.innerHTML = `
         <div class="empty-gallery">
             Your cute snaps will appear here ✨
@@ -1317,6 +1319,11 @@ function addToGallery() {
 
     }
 
+    try {
+        localStorage.setItem("snapcute_photos", JSON.stringify(photos));
+    } catch (e) {
+        console.warn("Could not save to localStorage. Maybe full?", e);
+    }
 
     renderGallery();
 
@@ -1367,6 +1374,18 @@ function renderGallery() {
 
     }
 
+}
+
+
+/* Load saved photos on startup */
+try {
+    const saved = localStorage.getItem("snapcute_photos");
+    if (saved) {
+        photos = JSON.parse(saved);
+        renderGallery();
+    }
+} catch (e) {
+    console.warn("Failed to load saved photos", e);
 }
 
 
